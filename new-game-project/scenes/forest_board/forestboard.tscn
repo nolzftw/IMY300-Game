@@ -1,0 +1,174 @@
+[gd_scene load_steps=19 format=3 uid="uid://3so8lnmdjcjo"]
+
+[ext_resource type="Script" uid="uid://bbhwy2e8n6afe" path="res://scenes/forest_board/forestboard.gd" id="1_6whip"]
+[ext_resource type="Texture2D" uid="uid://bxvnsqfsenlnl" path="res://assets/avatars/Player_avatar.png" id="2_kk7ri"]
+[ext_resource type="Script" uid="uid://ckiog3kedx0ga" path="res://components/play_area.gd" id="2_t7ggh"]
+[ext_resource type="Resource" uid="uid://defp4jshbm1ep" path="res://data/player/player_stats.tres" id="2_wha1q"]
+[ext_resource type="Texture2D" uid="uid://u3n13mxow2g6" path="res://assets/avatars/enemy_avatar.png" id="3_6whip"]
+[ext_resource type="Script" uid="uid://8s6aqpp1oiic" path="res://components/unit_grid.gd" id="3_l4id5"]
+[ext_resource type="Texture2D" uid="uid://c31qwehcpr2s7" path="res://assets/backgrounds/board_transparent.png" id="4_q581a"]
+[ext_resource type="Script" uid="uid://d3pjknjfj6ynk" path="res://components/unit_mover.gd" id="7_w21hk"]
+[ext_resource type="Script" uid="uid://cxcur3lg0d5d7" path="res://components/unit_spawner.gd" id="8_ltt0n"]
+[ext_resource type="AudioStream" uid="uid://b6bsirdl0fsnl" path="res://assets/sfx/place_on_board.mp3" id="10_2h058"]
+[ext_resource type="PackedScene" uid="uid://mjeccl8wlksj" path="res://scenes/ui/in_game_ui.tscn" id="10_88x0r"]
+[ext_resource type="AudioStream" uid="uid://j8l1fmuucre5" path="res://assets/sfx/attack.mp3" id="13_trglm"]
+[ext_resource type="AudioStream" uid="uid://cs47a7ag0klkd" path="res://assets/sfx/damage.mp3" id="14_wha1q"]
+[ext_resource type="AudioStream" uid="uid://btyg56g5fo6jb" path="res://assets/sfx/win.mp3" id="16_p7wka"]
+[ext_resource type="Texture2D" uid="uid://nskw6qigevcc" path="res://assets/backgrounds/stages/00_Forest_board.png" id="16_q581a"]
+[ext_resource type="PackedScene" uid="uid://dh2dbq6xklqss" path="res://scenes/tutorial/tutorial_popup.tscn" id="18_keofs"]
+[ext_resource type="LabelSettings" uid="uid://d3kcq1iyjj6cf" path="res://assets/font/font_desc.tres" id="19_mfj7e"]
+[ext_resource type="Script" uid="uid://dsyf78p28rgua" path="res://components/camera_shake.gd" id="20_shake"]
+
+[node name="Forestboard" type="Node2D" groups=["forestboard"]]
+script = ExtResource("1_6whip")
+player_stats = ExtResource("2_wha1q")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Background" type="TextureRect" parent="Visuals"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("16_q581a")
+
+[node name="Board" type="TextureRect" parent="Visuals"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("4_q581a")
+
+[node name="Necromancer" type="Sprite2D" parent="Visuals"]
+visible = false
+position = Vector2(138, 954)
+texture = ExtResource("2_kk7ri")
+
+[node name="Goblin" type="Sprite2D" parent="Visuals"]
+position = Vector2(1779, 130)
+texture = ExtResource("3_6whip")
+
+[node name="EnemyArea" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(337, 223)
+script = ExtResource("2_t7ggh")
+unit_grid = NodePath("EnemyUnitGrid")
+cell_size = Vector2(209, 305)
+area_type = "hand"
+metadata/_edit_lock_ = true
+
+[node name="EnemyUnitGrid" type="Node2D" parent="EnemyArea"]
+script = ExtResource("3_l4id5")
+size = Vector2i(6, 1)
+
+[node name="PlayArea" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(336, 552)
+script = ExtResource("2_t7ggh")
+unit_grid = NodePath("PlayerUnitGrid")
+cell_size = Vector2(209, 305)
+area_type = "board"
+metadata/_edit_lock_ = true
+
+[node name="PlayerUnitGrid" type="Node2D" parent="PlayArea"]
+script = ExtResource("3_l4id5")
+size = Vector2i(6, 1)
+
+[node name="inGameUI" parent="." instance=ExtResource("10_88x0r")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 0
+
+[node name="HandArea" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(-1000, -1000)
+script = ExtResource("2_t7ggh")
+unit_grid = NodePath("HandUnitGrid")
+cell_size = Vector2(209, 305)
+area_type = "hand"
+metadata/_edit_lock_ = true
+
+[node name="HandUnitGrid" type="Node2D" parent="HandArea"]
+script = ExtResource("3_l4id5")
+size = Vector2i(6, 1)
+
+[node name="UnitMover" type="Node" parent="."]
+script = ExtResource("7_w21hk")
+play_area_paths = Array[NodePath]([NodePath("../HandArea"), NodePath("../PlayArea")])
+
+[node name="Place" type="AudioStreamPlayer2D" parent="UnitMover"]
+stream = ExtResource("10_2h058")
+volume_db = -10.0
+
+[node name="UnitSpawner" type="Node" parent="." node_paths=PackedStringArray("hand_area")]
+script = ExtResource("8_ltt0n")
+hand_area = NodePath("../HandArea")
+
+[node name="Ambience" type="AudioStreamPlayer2D" parent="."]
+volume_db = -10.0
+autoplay = true
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("13_trglm")
+volume_db = -10.0
+
+[node name="Lose" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_wha1q")
+volume_db = -10.0
+
+[node name="Win" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("16_p7wka")
+volume_db = -10.0
+
+[node name="OverlayLayer" type="CanvasLayer" parent="."]
+
+[node name="Dimmer" type="ColorRect" parent="OverlayLayer"]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.5)
+
+[node name="IntroLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="BossIntro" type="Control" parent="IntroLayer"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="IntroLayer/BossIntro"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_q581a")
+stretch_mode = 5
+
+[node name="TutorialPopup" parent="." instance=ExtResource("18_keofs")]
+visible = false
+offset_left = -236.0
+offset_top = -187.0
+offset_right = -236.0
+offset_bottom = -187.0
+
+[node name="TutorialText" type="Label" parent="TutorialPopup"]
+layout_mode = 0
+offset_left = -223.0
+offset_top = -186.0
+offset_right = 217.0
+offset_bottom = -163.0
+label_settings = ExtResource("19_mfj7e")
+autowrap_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+script = ExtResource("20_shake")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="."]
+volume_db = 5.0

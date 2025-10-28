@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://df7fpuhmkgi11"]
+
+[ext_resource type="Script" uid="uid://bf2bg5llb6imy" path="res://scenes/gold_display/gold_display.gd" id="1_ds663"]
+[ext_resource type="Resource" uid="uid://defp4jshbm1ep" path="res://data/player/player_stats.tres" id="2_5xxp2"]
+[ext_resource type="Texture2D" uid="uid://dti8y3orrc7bm" path="res://assets/miscellaneous/gold.png" id="3_72krb"]
+[ext_resource type="FontFile" uid="uid://c5dxgygsn4b18" path="res://assets/font/calamity.otf" id="4_calamity"]
+
+[node name="GoldDisplay" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 28.0
+offset_bottom = 23.0
+script = ExtResource("1_ds663")
+player_stats = ExtResource("2_5xxp2")
+
+[node name="Gold" type="Label" parent="."]
+layout_mode = 0
+offset_left = -139.00002
+offset_top = 53.000004
+offset_right = -117.000015
+offset_bottom = 71.0
+scale = Vector2(2.5, 2.5)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_calamity")
+text = "4/4"
+
+[node name="Gold1" type="Sprite2D" parent="."]
+position = Vector2(-41, 73)
+scale = Vector2(4, 4)
+texture = ExtResource("3_72krb")
+
+[node name="Gold2" type="Sprite2D" parent="."]
+position = Vector2(19, 73)
+scale = Vector2(4, 4)
+texture = ExtResource("3_72krb")
+
+[node name="Gold3" type="Sprite2D" parent="."]
+position = Vector2(79, 73)
+scale = Vector2(4, 4)
+texture = ExtResource("3_72krb")
+
+[node name="Gold4" type="Sprite2D" parent="."]
+position = Vector2(139, 73)
+scale = Vector2(4, 4)
+texture = ExtResource("3_72krb")

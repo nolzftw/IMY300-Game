@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=4 format=3 uid="uid://ck8w3m5oap1qr"]
+
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="1_ashen"]
+[ext_resource type="Texture2D" uid="uid://d1jaa3fked4g6" path="res://assets/units/Ashen_Harpy.png" id="2_ashen"]
+[ext_resource type="PackedScene" uid="uid://c6e12qw5vu02" path="res://scenes/unit/AshenHarpyUnit.tscn" id="3_ashen"]
+
+[resource]
+script = ExtResource("1_ashen")
+name = "Ashen Harpy"
+unit_scene = ExtResource("3_ashen")
+gold_cost = 4
+attack = 6
+health = 8
+pool_count = 1
+tier = 5
+skin = ExtResource("2_ashen")
+description = "On Play: Select a friendly card to double its attack"
+base_attack = 6
+base_health = 8
+metadata/_custom_type_script = "uid://d2inypj55y68q"

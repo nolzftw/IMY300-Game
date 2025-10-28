@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=12 format=3 uid="uid://csikteyws06nw"]
+
+[ext_resource type="Script" uid="uid://crbjf0i6q7xqi" path="res://data/enemy/enemy_stats.gd" id="1_2qnks"]
+[ext_resource type="Texture2D" uid="uid://cumi1ghusvkh4" path="res://assets/avatars/11_enemy_frame.png" id="2_2qnks"]
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="3_5re85"]
+[ext_resource type="Resource" uid="uid://dt61vym2f4tlo" path="res://data/units/enemies/e_rat_2.tres" id="4_7reym"]
+[ext_resource type="Resource" uid="uid://bfx5n8m2q7xar" path="res://data/units/combined/drowned_shade.tres" id="5_7reym"]
+[ext_resource type="Resource" uid="uid://cq1r7tatbu6vx" path="res://data/units/combined/stormclaw_stalker.tres" id="5_hp624"]
+[ext_resource type="PackedScene" uid="uid://ctjoppicivqw7" path="res://scenes/unit/RatUnit.tscn" id="6_hp624"]
+[ext_resource type="Resource" uid="uid://clsabsgvaplfd" path="res://data/units/combined/ashfang_scoundrel.tres" id="6_mlbed"]
+[ext_resource type="PackedScene" uid="uid://cp2r4yxw2v0xh" path="res://scenes/unit/DrownedShadeUnit.tscn" id="7_5re85"]
+[ext_resource type="PackedScene" uid="uid://bvudyf23lhft4" path="res://scenes/unit/StormclawStalkerUnit.tscn" id="8_clqxc"]
+[ext_resource type="PackedScene" uid="uid://dmo60hntg2ls6" path="res://scenes/unit/AshfangScoundrelUnit.tscn" id="10_idnop"]
+
+[resource]
+script = ExtResource("1_2qnks")
+skin = ExtResource("2_2qnks")
+units = Array[PackedScene]([ExtResource("6_hp624"), ExtResource("8_clqxc"), ExtResource("6_hp624"), ExtResource("10_idnop"), ExtResource("6_hp624"), ExtResource("7_5re85")])
+unit_stats = Array[ExtResource("3_5re85")]([ExtResource("4_7reym"), ExtResource("5_hp624"), ExtResource("4_7reym"), ExtResource("6_mlbed"), ExtResource("4_7reym"), ExtResource("5_7reym")])
+metadata/_custom_type_script = "uid://crbjf0i6q7xqi"

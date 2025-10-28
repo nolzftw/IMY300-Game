@@ -1,0 +1,248 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmhy8ak7qv42v"]
+
+[ext_resource type="Script" uid="uid://cbnxkpr0y0nnl" path="res://scenes/ui/stats_screen.gd" id="1_stats"]
+[ext_resource type="FontFile" uid="uid://c5dxgygsn4b18" path="res://assets/font/calamity.otf" id="2_calamity"]
+
+[node name="StatsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_stats")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.9)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -670.5
+offset_top = 36.0
+offset_right = 670.5
+offset_bottom = 135.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 72
+text = "VICTORY!"
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -317.0
+offset_top = -152.0
+offset_right = 5.464905
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="Panel/ButtonContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -987.0
+offset_top = -305.0
+offset_right = 354.0
+offset_bottom = 129.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+theme_override_constants/separation = 0
+
+[node name="ScrollContainer" type="MarginContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = -40
+theme_override_constants/margin_right = 335
+theme_override_constants/margin_bottom = 0
+
+[node name="StatsContent" type="GridContainer" parent="Panel/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 300
+theme_override_constants/v_separation = 120
+columns = 2
+
+[node name="CombatStats" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/StatsContent"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SectionTitle" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/CombatStats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 32
+text = "COMBAT"
+
+[node name="TotalDamage" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/CombatStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Total Damage Dealt: 0"
+
+[node name="TotalKills" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/CombatStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Total Kills: 0"
+
+[node name="DamagePerAttack" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/CombatStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Damage Per Attack: 0.0"
+
+[node name="HighestDamage" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/CombatStats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "MVP (Damage): None"
+
+[node name="MostKills" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/CombatStats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "MVP (Kills): None"
+
+[node name="ProgressStats" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/StatsContent"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SectionTitle" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ProgressStats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.8, 1, 1)
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 32
+text = "PROGRESS"
+
+[node name="RoundsWon" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ProgressStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Rounds Won: 0"
+
+[node name="BossKills" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ProgressStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Bosses Defeated: 0"
+
+[node name="HighestRound" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ProgressStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Highest Round: 0"
+
+[node name="SurvivalRate" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ProgressStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Win Rate: 0%"
+
+[node name="ShopStats" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/StatsContent"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SectionTitle" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ShopStats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 1, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 32
+text = "ECONOMY"
+
+[node name="TokensSpent" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ShopStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Tokens Spent: 0"
+
+[node name="UnitsBought" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ShopStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Units Bought: 0"
+
+[node name="RerollsUsed" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ShopStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Rerolls Used: 0"
+
+[node name="UnitsCombined" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ShopStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Units Combined: 0"
+
+[node name="CombineVisits" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/ShopStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Combine Visits: 0"
+
+[node name="TimeStats" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/StatsContent"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SectionTitle" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/TimeStats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.2, 1, 1)
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 32
+text = "TIME"
+
+[node name="TotalTime" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/TimeStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Total Time: 0:00"
+
+[node name="CombatTime" type="Label" parent="Panel/VBoxContainer/ScrollContainer/StatsContent/TimeStats"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_calamity")
+theme_override_font_sizes/font_size = 20
+text = "Combat Time: 0:00"

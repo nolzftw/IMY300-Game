@@ -1,0 +1,241 @@
+[gd_scene load_steps=22 format=3 uid="uid://bt0uy01056sim"]
+
+[ext_resource type="Script" uid="uid://dcccasptyoysi" path="res://scenes/unit_card/unit_card.gd" id="1_fxb4e"]
+[ext_resource type="Resource" uid="uid://defp4jshbm1ep" path="res://data/player/player_stats.tres" id="2_apj8s"]
+[ext_resource type="Texture2D" uid="uid://br881ewjuyyb4" path="res://assets/units/frame.png" id="3_00nd2"]
+[ext_resource type="Texture2D" uid="uid://bbyd14agefhwg" path="res://assets/units/Golem.png" id="5_apj8s"]
+[ext_resource type="LabelSettings" uid="uid://hmjcs0b768nu" path="res://assets/font/font_stat.tres" id="5_f1w4f"]
+[ext_resource type="Texture2D" uid="uid://bw6q1x1ciwmc6" path="res://assets/units/frame_sword.png" id="6_1jfxx"]
+[ext_resource type="LabelSettings" uid="uid://w0i76r03armr" path="res://assets/font/font_name.tres" id="6_j1fqa"]
+[ext_resource type="LabelSettings" uid="uid://d3kcq1iyjj6cf" path="res://assets/font/font_desc.tres" id="7_j0lwh"]
+[ext_resource type="Texture2D" uid="uid://5onho7s6lv51" path="res://assets/units/frame_heart.png" id="7_rnsru"]
+[ext_resource type="AudioStream" uid="uid://b7d63775h41xf" path="res://assets/sfx/buy.mp3" id="8_j1fqa"]
+[ext_resource type="Texture2D" uid="uid://c51oxtne8cegh" path="res://assets/miscellaneous/coin.png" id="9_j0lwh"]
+[ext_resource type="FontFile" uid="uid://c5dxgygsn4b18" path="res://assets/font/calamity.otf" id="10_hd16a"]
+[ext_resource type="Texture2D" uid="uid://bogodry0ys31q" path="res://assets/ui/Mediavel.png" id="11_rnsru"]
+[ext_resource type="Texture2D" uid="uid://dlxiv5tb3ixoa" path="res://assets/units/frame_gem.png" id="14_my3i0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd16a"]
+bg_color = Color(0.34902, 0.235294, 0.219608, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_43mit"]
+font = ExtResource("10_hd16a")
+font_size = 30
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2qvv"]
+atlas = ExtResource("14_my3i0")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfi1q"]
+atlas = ExtResource("14_my3i0")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjxaf"]
+atlas = ExtResource("14_my3i0")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hglv4"]
+atlas = ExtResource("14_my3i0")
+region = Rect2(90, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6rxv1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2qvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfi1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjxaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hglv4")
+}],
+"loop": true,
+"name": &"Gem",
+"speed": 5.0
+}]
+
+[node name="UnitCard" type="Button"]
+custom_minimum_size = Vector2(180, 305)
+offset_right = 180.0
+offset_bottom = 305.0
+focus_mode = 0
+script = ExtResource("1_fxb4e")
+player_stats = ExtResource("2_apj8s")
+
+[node name="UnitImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_right = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_apj8s")
+
+[node name="CardBackground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_00nd2")
+stretch_mode = 4
+
+[node name="Placeholder" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hd16a")
+
+[node name="Buy" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_j1fqa")
+volume_db = -10.0
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = -5.0
+offset_right = 164.0
+offset_bottom = 25.0
+scale = Vector2(1.5, 1.5)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer"]
+layout_mode = 2
+texture = ExtResource("11_rnsru")
+region_rect = Rect2(543, 212, 46, 39)
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/NinePatchRect"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 5.0
+offset_right = 56.0
+offset_bottom = 45.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_j0lwh")
+
+[node name="Coin" type="Label" parent="MarginContainer/NinePatchRect/TextureRect"]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 5.999998
+offset_right = 24.0
+offset_bottom = 38.0
+scale = Vector2(1.2, 1.2)
+text = "2"
+label_settings = SubResource("LabelSettings_43mit")
+
+[node name="Gem" type="AnimatedSprite2D" parent="."]
+position = Vector2(90, 12)
+sprite_frames = SubResource("SpriteFrames_6rxv1")
+animation = &"Gem"
+
+[node name="Stats" type="Node2D" parent="."]
+
+[node name="StatsBar" type="Control" parent="Stats"]
+custom_minimum_size = Vector2(166, 24)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 175.0
+offset_right = 185.0
+offset_bottom = 215.0
+mouse_filter = 2
+
+[node name="AttackContainer" type="HBoxContainer" parent="Stats/StatsBar"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 7.0
+offset_right = 68.0
+offset_bottom = 31.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="AttackIcon" type="TextureRect" parent="Stats/StatsBar/AttackContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_1jfxx")
+
+[node name="AttackStat" type="Label" parent="Stats/StatsBar/AttackContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Place"
+label_settings = ExtResource("5_f1w4f")
+horizontal_alignment = 1
+
+[node name="Icon" type="Control" parent="Stats/StatsBar"]
+anchors_preset = 0
+offset_left = 66.0
+offset_top = -3.0
+offset_right = 90.999985
+offset_bottom = 22.0
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+
+[node name="HealthContainer" type="HBoxContainer" parent="Stats/StatsBar"]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 32.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HealthIcon" type="TextureRect" parent="Stats/StatsBar/HealthContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_rnsru")
+
+[node name="HealthStat" type="Label" parent="Stats/StatsBar/HealthContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Place"
+label_settings = ExtResource("5_f1w4f")
+horizontal_alignment = 1
+
+[node name="TextContent" type="MarginContainer" parent="Stats"]
+offset_left = 8.0
+offset_top = 208.0
+offset_right = 192.0
+offset_bottom = 298.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats/TextContent"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Stats/TextContent/VBoxContainer"]
+layout_mode = 2
+label_settings = ExtResource("6_j1fqa")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Stats/TextContent/VBoxContainer"]
+layout_mode = 2
+text = "Description"
+label_settings = ExtResource("7_j0lwh")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

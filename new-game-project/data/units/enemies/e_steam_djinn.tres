@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=4 format=3 uid="uid://bjvtaq04e8y0p"]
+
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="1_0nk2r"]
+[ext_resource type="Texture2D" uid="uid://pq5hko80otxc" path="res://assets/units/Steam_Dijn.png" id="2_c0ugc"]
+[ext_resource type="PackedScene" uid="uid://cx16f8dnqsga" path="res://scenes/unit/SteamDjinnUnit.tscn" id="3_82dxe"]
+
+[resource]
+script = ExtResource("1_0nk2r")
+name = "Steam Djinn"
+unit_scene = ExtResource("3_82dxe")
+attack = 12
+health = 10
+skin = ExtResource("2_c0ugc")
+description = "Deal damage to an additional adjacent enemy card"
+metadata/_custom_type_script = "uid://d2inypj55y68q"

@@ -1,0 +1,272 @@
+[gd_scene load_steps=27 format=3 uid="uid://ehcpt7j0kkj3"]
+
+[ext_resource type="Script" uid="uid://7sdaeso87g1t" path="res://scenes/shop_container/shop_container.gd" id="1_fkysy"]
+[ext_resource type="PackedScene" uid="uid://df7fpuhmkgi11" path="res://scenes/gold_display/gold_display.tscn" id="2_fkysy"]
+[ext_resource type="Resource" uid="uid://bn1waem751oqp" path="res://data/unit_pool/unit_pool.tres" id="2_q8x0b"]
+[ext_resource type="Resource" uid="uid://defp4jshbm1ep" path="res://data/player/player_stats.tres" id="3_88t2e"]
+[ext_resource type="PackedScene" uid="uid://bt0uy01056sim" path="res://scenes/unit_card/unit_card.tscn" id="3_cfpj3"]
+[ext_resource type="Texture2D" uid="uid://wrj2isqrekwq" path="res://assets/icons/dice.png" id="4_57k65"]
+[ext_resource type="Script" uid="uid://bkh45gr4ctbla" path="res://scenes/reroll_button/reroll_button.gd" id="4_ej000"]
+[ext_resource type="Resource" uid="uid://cc31lth8kllsv" path="res://data/units/base/golem.tres" id="5_cfpj3"]
+[ext_resource type="AudioStream" uid="uid://dh38avwq8jjgm" path="res://assets/sfx/reroll.mp3" id="5_q8x0b"]
+[ext_resource type="FontFile" uid="uid://c5dxgygsn4b18" path="res://assets/font/calamity.otf" id="6_57k65"]
+[ext_resource type="Texture2D" uid="uid://b5l5skypukjgg" path="res://assets/miscellaneous/currency.png" id="7_ej000"]
+
+[sub_resource type="Animation" id="Animation_j2ije"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/RerollButton/DiceIcon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(54, 53.000004)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/RerollButton/DiceIcon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(7, 7)]
+}
+
+[sub_resource type="Animation" id="Animation_ej000"]
+resource_name = "bounce"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/RerollButton/DiceIcon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(54, 53.000004), Vector2(54, 13.000008), Vector2(54, 52.999996)]
+}
+
+[sub_resource type="Animation" id="Animation_4hvtq"]
+resource_name = "pulse"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/RerollButton/DiceIcon:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6),
+"transitions": PackedFloat32Array(2, 0.5, 2, 0.5, 2),
+"update": 0,
+"values": [Vector2(7, 7), Vector2(7.7, 7.7), Vector2(7, 7), Vector2(7.7, 7.7), Vector2(7, 7)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4hvtq"]
+_data = {
+&"RESET": SubResource("Animation_j2ije"),
+&"bounce": SubResource("Animation_ej000"),
+&"pulse": SubResource("Animation_4hvtq")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyroi"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej000"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2ije"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hvtq"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxqhp"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4mve5"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3eg6"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8no8"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syku5"]
+atlas = ExtResource("4_57k65")
+region = Rect2(0, 112, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kyroi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyroi")
+}],
+"loop": true,
+"name": &"dice",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ej000")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2ije")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hvtq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxqhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4mve5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3eg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8no8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_syku5")
+}],
+"loop": false,
+"name": &"reroll",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j2ije"]
+font = ExtResource("6_57k65")
+font_size = 48
+shadow_color = Color(0, 0, 0, 0.568627)
+
+[node name="ShopContainer" type="Control"]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("1_fkysy")
+unit_pool = ExtResource("2_q8x0b")
+player_stats = ExtResource("3_88t2e")
+metadata/_edit_lock_ = true
+
+[node name="RerollButton" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1073.0
+offset_top = -65.0
+offset_right = 1185.0
+offset_bottom = 63.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RerollButton"]
+layout_mode = 2
+
+[node name="RerollButton" type="TextureButton" parent="RerollButton/HBoxContainer"]
+custom_minimum_size = Vector2(112, 128)
+layout_mode = 2
+script = ExtResource("4_ej000")
+player_stats = ExtResource("3_88t2e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RerollButton/HBoxContainer/RerollButton"]
+root_node = NodePath("../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_4hvtq")
+}
+
+[node name="DiceIcon" type="AnimatedSprite2D" parent="RerollButton/HBoxContainer/RerollButton"]
+position = Vector2(54, 53.000004)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_kyroi")
+animation = &"dice"
+
+[node name="RerollCost" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1115.0
+offset_top = -181.0
+offset_right = 1134.0
+offset_bottom = -53.0
+size_flags_horizontal = 4
+
+[node name="Gold" type="Label" parent="RerollCost"]
+layout_mode = 2
+text = "1"
+label_settings = SubResource("LabelSettings_j2ije")
+
+[node name="Sprite2D" type="Sprite2D" parent="RerollCost"]
+position = Vector2(35, 60.000004)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_ej000")
+
+[node name="Reroll" type="AudioStreamPlayer2D" parent="RerollCost"]
+position = Vector2(0, 38)
+stream = ExtResource("5_q8x0b")
+volume_db = -10.0
+
+[node name="GoldDisplay" parent="." instance=ExtResource("2_fkysy")]
+layout_mode = 0
+offset_left = 564.0
+offset_top = -46.0
+offset_right = 609.0
+offset_bottom = 82.0
+size_flags_horizontal = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -462.5
+offset_right = 1225.0
+offset_bottom = -157.5
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Bottom" type="HBoxContainer" parent="MarginContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 29
+
+[node name="UnitCard3" parent="MarginContainer2/Bottom" instance=ExtResource("3_cfpj3")]
+layout_mode = 2
+
+[node name="UnitCard4" parent="MarginContainer2/Bottom" instance=ExtResource("3_cfpj3")]
+layout_mode = 2
+
+[node name="UnitCard" parent="MarginContainer2/Bottom" instance=ExtResource("3_cfpj3")]
+layout_mode = 2
+
+[node name="UnitCard2" parent="MarginContainer2/Bottom" instance=ExtResource("3_cfpj3")]
+layout_mode = 2
+
+[node name="UnitCard5" parent="MarginContainer2/Bottom" instance=ExtResource("3_cfpj3")]
+layout_mode = 2
+
+[node name="UnitCard6" parent="MarginContainer2/Bottom" instance=ExtResource("3_cfpj3")]
+layout_mode = 2
+unit_stats = ExtResource("5_cfpj3")
+
+[connection signal="pressed" from="RerollButton/HBoxContainer/RerollButton" to="." method="_on_reroll_button_pressed"]

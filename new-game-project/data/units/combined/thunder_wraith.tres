@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=4 format=3 uid="uid://dnan7p4q8r3st"]
+
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="1_wraith"]
+[ext_resource type="Texture2D" uid="uid://duw0xo8keyjlg" path="res://assets/units/Thunder_Wraith.png" id="2_wraith"]
+[ext_resource type="PackedScene" uid="uid://bvswnrdlmoa45" path="res://scenes/unit/ThunderWraithUnit.tscn" id="3_wraith"]
+
+[resource]
+script = ExtResource("1_wraith")
+name = "Thunder Wraith"
+unit_scene = ExtResource("3_wraith")
+gold_cost = 3
+attack = 7
+health = 9
+pool_count = 1
+tier = 5
+skin = ExtResource("2_wraith")
+description = "On Death: Deal 6 damage to all enemies."
+base_attack = 7
+base_health = 9
+metadata/_custom_type_script = "uid://d2inypj55y68q"

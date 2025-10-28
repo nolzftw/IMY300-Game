@@ -1,0 +1,250 @@
+[gd_scene load_steps=28 format=3 uid="uid://cxthar8txc404"]
+
+[ext_resource type="Script" uid="uid://dl5efctereqy4" path="res://scenes/unit/stormharpy_unit.gd" id="1_harpy"]
+[ext_resource type="Texture2D" uid="uid://erykm2tqyr8k" path="res://assets/units/Storm_Harpy.png" id="2_harpy"]
+[ext_resource type="Texture2D" uid="uid://br881ewjuyyb4" path="res://assets/units/frame.png" id="3_harpy"]
+[ext_resource type="Script" uid="uid://iymnlnjefm24" path="res://components/drag_and_drop.gd" id="4_harpy"]
+[ext_resource type="Texture2D" uid="uid://dlxiv5tb3ixoa" path="res://assets/units/frame_gem.png" id="5_harpy"]
+[ext_resource type="LabelSettings" uid="uid://w0i76r03armr" path="res://assets/font/font_name.tres" id="6_harpy"]
+[ext_resource type="Texture2D" uid="uid://bw6q1x1ciwmc6" path="res://assets/units/frame_sword.png" id="7_harpy"]
+[ext_resource type="LabelSettings" uid="uid://hmjcs0b768nu" path="res://assets/font/font_stat.tres" id="8_harpy"]
+[ext_resource type="Texture2D" uid="uid://5onho7s6lv51" path="res://assets/units/frame_heart.png" id="9_harpy"]
+[ext_resource type="LabelSettings" uid="uid://d3kcq1iyjj6cf" path="res://assets/font/font_desc.tres" id="10_harpy"]
+[ext_resource type="Texture2D" uid="uid://ceg6tvxjclybb" path="res://assets/animations/lightning_spritesheet.png" id="11_harpy"]
+[ext_resource type="AudioStream" uid="uid://cgwvjumymw8lm" path="res://assets/sfx/upgrade_card.mp3" id="12_harpy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_harpy"]
+size = Vector2(177, 303)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem1"]
+atlas = ExtResource("5_harpy")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem2"]
+atlas = ExtResource("5_harpy")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem3"]
+atlas = ExtResource("5_harpy")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gem4"]
+atlas = ExtResource("5_harpy")
+region = Rect2(90, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gem"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gem4")
+}],
+"loop": true,
+"name": &"Gem",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efrlg"]
+atlas = ExtResource("11_harpy")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4yy2"]
+atlas = ExtResource("11_harpy")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx72j"]
+atlas = ExtResource("11_harpy")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3uvx0"]
+atlas = ExtResource("11_harpy")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ketj1"]
+atlas = ExtResource("11_harpy")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2prd"]
+atlas = ExtResource("11_harpy")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km183"]
+atlas = ExtResource("11_harpy")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eep7"]
+atlas = ExtResource("11_harpy")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hstfq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efrlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4yy2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nx72j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3uvx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ketj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2prd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km183")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6eep7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="StormHarpy" type="Area2D" groups=["units"]]
+script = ExtResource("1_harpy")
+metadata/_edit_group_ = true
+
+[node name="Skin" type="Sprite2D" parent="."]
+position = Vector2(100, 153.99998)
+scale = Vector2(1, 1.0133334)
+texture = ExtResource("2_harpy")
+
+[node name="CardBack" type="TextureRect" parent="."]
+offset_right = 200.0
+offset_bottom = 305.0
+texture = ExtResource("3_harpy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(99.5, 152.5)
+shape = SubResource("RectangleShape2D_harpy")
+
+[node name="DragAndDrop" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("4_harpy")
+target = NodePath("..")
+
+[node name="Gem" type="AnimatedSprite2D" parent="."]
+position = Vector2(100, 11)
+sprite_frames = SubResource("SpriteFrames_gem")
+animation = &"Gem"
+frame_progress = 0.22150323
+
+[node name="Buff" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_harpy")
+volume_db = -10.0
+
+[node name="lightning" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(46, 171)
+sprite_frames = SubResource("SpriteFrames_hstfq")
+
+[node name="Stats" type="Node2D" parent="."]
+
+[node name="StatsBar" type="Control" parent="Stats"]
+custom_minimum_size = Vector2(166, 24)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 175.0
+offset_right = 185.0
+offset_bottom = 215.0
+mouse_filter = 2
+
+[node name="AttackContainer" type="HBoxContainer" parent="Stats/StatsBar"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 7.0
+offset_right = 68.0
+offset_bottom = 31.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="AttackIcon" type="TextureRect" parent="Stats/StatsBar/AttackContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_harpy")
+
+[node name="AttackStat" type="Label" parent="Stats/StatsBar/AttackContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Place"
+label_settings = ExtResource("8_harpy")
+horizontal_alignment = 1
+
+[node name="Icon" type="Control" parent="Stats/StatsBar"]
+anchors_preset = 0
+offset_left = 66.0
+offset_top = -3.0
+offset_right = 90.999985
+offset_bottom = 22.0
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+
+[node name="HealthContainer" type="HBoxContainer" parent="Stats/StatsBar"]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 32.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HealthIcon" type="TextureRect" parent="Stats/StatsBar/HealthContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_harpy")
+
+[node name="HealthStat" type="Label" parent="Stats/StatsBar/HealthContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Place"
+label_settings = ExtResource("8_harpy")
+horizontal_alignment = 1
+
+[node name="TextContent" type="MarginContainer" parent="Stats"]
+offset_left = 8.0
+offset_top = 208.0
+offset_right = 192.0
+offset_bottom = 298.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats/TextContent"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Stats/TextContent/VBoxContainer"]
+layout_mode = 2
+label_settings = ExtResource("6_harpy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Stats/TextContent/VBoxContainer"]
+layout_mode = 2
+text = "Description"
+label_settings = ExtResource("10_harpy")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

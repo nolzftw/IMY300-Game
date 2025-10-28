@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=12 format=3 uid="uid://df0h5weg5i7mn"]
+
+[ext_resource type="Script" uid="uid://crbjf0i6q7xqi" path="res://data/enemy/enemy_stats.gd" id="1_j7w61"]
+[ext_resource type="Texture2D" uid="uid://d0tp2hng4vwlg" path="res://assets/avatars/21_enemy_frame.png" id="2_j7w61"]
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="3_rxix5"]
+[ext_resource type="Resource" uid="uid://ulk7yoqjjh53" path="res://data/units/base/storm_harpy.tres" id="4_45hvv"]
+[ext_resource type="Resource" uid="uid://dqxm8fsejquip" path="res://data/units/combined/rotshroud.tres" id="5_e2hg0"]
+[ext_resource type="Resource" uid="uid://bfx5n8m2q7xar" path="res://data/units/combined/drowned_shade.tres" id="6_jt0ew"]
+[ext_resource type="Resource" uid="uid://cc31lth8kllsv" path="res://data/units/base/golem.tres" id="7_i54wm"]
+[ext_resource type="PackedScene" uid="uid://cxthar8txc404" path="res://scenes/unit/StormHarpyUnit.tscn" id="8_ixy2i"]
+[ext_resource type="PackedScene" uid="uid://li35p5fl8v2t" path="res://scenes/unit/Rotshroud.tscn" id="9_egj0g"]
+[ext_resource type="PackedScene" uid="uid://cp2r4yxw2v0xh" path="res://scenes/unit/DrownedShadeUnit.tscn" id="10_8ft0r"]
+[ext_resource type="PackedScene" uid="uid://d1v1e8miycwhf" path="res://scenes/unit/GolemUnit.tscn" id="11_wfalc"]
+
+[resource]
+script = ExtResource("1_j7w61")
+skin = ExtResource("2_j7w61")
+units = Array[PackedScene]([ExtResource("8_ixy2i"), ExtResource("8_ixy2i"), ExtResource("9_egj0g"), ExtResource("10_8ft0r"), ExtResource("11_wfalc"), ExtResource("11_wfalc")])
+unit_stats = Array[ExtResource("3_rxix5")]([ExtResource("4_45hvv"), ExtResource("4_45hvv"), ExtResource("5_e2hg0"), ExtResource("6_jt0ew"), ExtResource("7_i54wm"), ExtResource("7_i54wm")])
+metadata/_custom_type_script = "uid://crbjf0i6q7xqi"

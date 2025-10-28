@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=4 format=3 uid="uid://banh5gxxga8uw"]
+
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="1_sfnaw"]
+[ext_resource type="Texture2D" uid="uid://bn45coi5yw8gg" path="res://assets/units/Spectre.png" id="2_xd2rb"]
+[ext_resource type="PackedScene" uid="uid://dr5v2d4lj5og4" path="res://scenes/unit/SpectreUnit.tscn" id="3_7ke2l"]
+
+[resource]
+script = ExtResource("1_sfnaw")
+name = "Spectre"
+unit_scene = ExtResource("3_7ke2l")
+combined = false
+pool_count = 12
+skin = ExtResource("2_xd2rb")
+description = "On Kill: Gain +1/+1 permanently."
+base_attack = 2
+base_health = 1
+metadata/_custom_type_script = "uid://d2inypj55y68q"

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=16 format=3 uid="uid://bnlnhuehk0e2q"]
+
+[ext_resource type="Script" uid="uid://crbjf0i6q7xqi" path="res://data/enemy/enemy_stats.gd" id="1_gs5yh"]
+[ext_resource type="Texture2D" uid="uid://dedugn320luf" path="res://assets/avatars/22_boss_frame.png" id="2_gs5yh"]
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="3_2s5jo"]
+[ext_resource type="Resource" uid="uid://ck8w3m5oap1qr" path="res://data/units/combined/ashen_harpy.tres" id="4_1ygk8"]
+[ext_resource type="Resource" uid="uid://cp0q6r8tat5ux" path="res://data/units/combined/stormwood_shaman.tres" id="5_lfq3f"]
+[ext_resource type="Resource" uid="uid://cq1r7tatbu6vx" path="res://data/units/combined/stormclaw_stalker.tres" id="6_i6pcb"]
+[ext_resource type="Resource" uid="uid://coap5q7r8s4tv" path="res://data/units/combined/tempest_siren.tres" id="7_wpy37"]
+[ext_resource type="Resource" uid="uid://dnan7p4q8r3st" path="res://data/units/combined/thunder_wraith.tres" id="8_67ch4"]
+[ext_resource type="Resource" uid="uid://cnv8y2u3p4qjx" path="res://data/units/combined/thunder_colossus.tres" id="9_uo50f"]
+[ext_resource type="PackedScene" uid="uid://c6e12qw5vu02" path="res://scenes/unit/AshenHarpyUnit.tscn" id="10_vq7y6"]
+[ext_resource type="PackedScene" uid="uid://b4h1fds1d0kwm" path="res://scenes/unit/StormwoodShamanUnit.tscn" id="11_kelnr"]
+[ext_resource type="PackedScene" uid="uid://bvudyf23lhft4" path="res://scenes/unit/StormclawStalkerUnit.tscn" id="12_i13ng"]
+[ext_resource type="PackedScene" uid="uid://cvt0xnwsdmob6" path="res://scenes/unit/TempestSirenUnit.tscn" id="13_7d5ui"]
+[ext_resource type="PackedScene" uid="uid://bvswnrdlmoa45" path="res://scenes/unit/ThunderWraithUnit.tscn" id="14_0xpc5"]
+[ext_resource type="PackedScene" uid="uid://c5j2xh7m8latp" path="res://scenes/unit/ThunderColossusUnit.tscn" id="15_3y4ba"]
+
+[resource]
+script = ExtResource("1_gs5yh")
+skin = ExtResource("2_gs5yh")
+is_boss = true
+boss_name = "The Gravebinder"
+boss_effect_type = 2
+units = Array[PackedScene]([ExtResource("10_vq7y6"), ExtResource("11_kelnr"), ExtResource("12_i13ng"), ExtResource("13_7d5ui"), ExtResource("14_0xpc5"), ExtResource("15_3y4ba")])
+unit_stats = Array[ExtResource("3_2s5jo")]([ExtResource("4_1ygk8"), ExtResource("5_lfq3f"), ExtResource("6_i6pcb"), ExtResource("7_wpy37"), ExtResource("8_67ch4"), ExtResource("9_uo50f")])
+metadata/_custom_type_script = "uid://crbjf0i6q7xqi"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=6 format=3 uid="uid://bmod1sibbteaw"]
+
+[ext_resource type="Script" uid="uid://crbjf0i6q7xqi" path="res://data/enemy/enemy_stats.gd" id="1_501hk"]
+[ext_resource type="Texture2D" uid="uid://d0tp2hng4vwlg" path="res://assets/avatars/21_enemy_frame.png" id="2_501hk"]
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="3_s0htx"]
+[ext_resource type="Resource" uid="uid://dnan7p4q8r3st" path="res://data/units/combined/thunder_wraith.tres" id="4_iphdm"]
+[ext_resource type="PackedScene" uid="uid://bvswnrdlmoa45" path="res://scenes/unit/ThunderWraithUnit.tscn" id="5_501hk"]
+
+[resource]
+script = ExtResource("1_501hk")
+skin = ExtResource("2_501hk")
+units = Array[PackedScene]([ExtResource("5_501hk"), ExtResource("5_501hk"), ExtResource("5_501hk"), ExtResource("5_501hk")])
+unit_stats = Array[ExtResource("3_s0htx")]([ExtResource("4_iphdm"), ExtResource("4_iphdm"), ExtResource("4_iphdm"), ExtResource("4_iphdm")])
+metadata/_custom_type_script = "uid://crbjf0i6q7xqi"

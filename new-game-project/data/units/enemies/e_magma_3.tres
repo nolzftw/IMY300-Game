@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=4 format=3 uid="uid://7jakab4mbvmo"]
+
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="1_b0gsl"]
+[ext_resource type="Texture2D" uid="uid://cjibeaaymot65" path="res://assets/units/Magma_Sentinel.png" id="2_py1co"]
+[ext_resource type="PackedScene" uid="uid://kw75paqc6xoo" path="res://scenes/unit/MagmaSentinelUnit.tscn" id="3_6eyo6"]
+
+[resource]
+script = ExtResource("1_b0gsl")
+name = "Magma Sentinal"
+unit_scene = ExtResource("3_6eyo6")
+attack = 20
+health = 20
+skin = ExtResource("2_py1co")
+description = "Enemy cards must kill this first"
+metadata/_custom_type_script = "uid://d2inypj55y68q"

@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://lqm5228wqvl6"]
+
+[ext_resource type="Script" uid="uid://b1r0xrvnff084" path="res://scenes/sell_portal/sell_portal.gd" id="1_7mc5g"]
+[ext_resource type="FontFile" uid="uid://c5dxgygsn4b18" path="res://assets/font/calamity.otf" id="2_calamity"]
+[ext_resource type="AudioStream" uid="uid://csyef8spqlgrl" path="res://assets/sfx/sell.mp3" id="3_g4w48"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mc5g"]
+size = Vector2(30.666668, 24.008734)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tn5u3"]
+font = ExtResource("2_calamity")
+font_size = 45
+shadow_color = Color(0, 0, 0, 0.694118)
+
+[node name="SellPortal" type="Area2D"]
+script = ExtResource("1_7mc5g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(459, 128.9476)
+scale = Vector2(12, 12)
+shape = SubResource("RectangleShape2D_7mc5g")
+
+[node name="HoverBorder" type="Line2D" parent="CollisionShape2D"]
+visible = false
+width = 2.0
+default_color = Color(1, 0.85, 0.2, 0.95)
+
+[node name="HoverGlow" type="ColorRect" parent="CollisionShape2D"]
+visible = false
+color = Color(0, 0, 0, 0)
+
+[node name="Gold" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 350.0
+offset_top = 50.0
+offset_right = 485.0
+offset_bottom = 100.0
+alignment = 1
+
+[node name="GoldLabel" type="Label" parent="Gold"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "11"
+label_settings = SubResource("LabelSettings_tn5u3")
+horizontal_alignment = 1
+
+[node name="Sell" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_g4w48")
+volume_db = -10.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

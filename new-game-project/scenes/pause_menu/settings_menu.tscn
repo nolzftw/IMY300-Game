@@ -1,0 +1,355 @@
+[gd_scene load_steps=8 format=3 uid="uid://0k7vdfqkjteb"]
+
+[ext_resource type="Script" uid="uid://be0g3c6bfhfyw" path="res://scenes/pause_menu/settings_menu.gd" id="1_settings"]
+[ext_resource type="Texture2D" uid="uid://bogodry0ys31q" path="res://assets/ui/Mediavel.png" id="2_ui"]
+[ext_resource type="FontFile" uid="uid://c5dxgygsn4b18" path="res://assets/font/calamity.otf" id="3_font"]
+[ext_resource type="AudioStream" uid="uid://clci5jduvai6c" path="res://assets/sfx/button.mp3" id="4_0w5g7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speed1x_normal"]
+bg_color = Color(0.25, 0.25, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speed1x_pressed"]
+bg_color = Color(0.4, 0.35, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.7, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speed1x_hover"]
+bg_color = Color(0.35, 0.35, 0.4, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.6, 0.7, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="SettingsPanel" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(0, 900)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -450.0
+offset_right = 300.0
+offset_bottom = 450.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="SettingsPanel"]
+layout_mode = 2
+texture = ExtResource("2_ui")
+region_rect = Rect2(689, 213, 46, 39)
+patch_margin_left = 14
+patch_margin_top = 14
+patch_margin_right = 14
+patch_margin_bottom = 14
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPanel/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Title" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 48
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioSection" type="VBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AudioLabel" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/AudioSection"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Master Volume"
+vertical_alignment = 1
+
+[node name="AudioSlider" type="HSlider" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/AudioSection"]
+layout_mode = 2
+value = 50.0
+tick_count = 11
+ticks_on_borders = true
+
+[node name="AudioValue" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/AudioSection"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 20
+text = "50%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedSection" type="VBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SpeedLabel" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/SpeedSection"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Combat Setup Speed"
+vertical_alignment = 1
+
+[node name="SpeedButtons" type="HBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/SpeedSection"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Speed1x" type="Button" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/SpeedSection/SpeedButtons"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_speed1x_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_speed1x_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_speed1x_hover")
+text = "1x"
+
+[node name="Speed2x" type="Button" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/SpeedSection/SpeedButtons"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_speed1x_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_speed1x_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_speed1x_hover")
+text = "2x"
+
+[node name="Speed4x" type="Button" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/SpeedSection/SpeedButtons"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_speed1x_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_speed1x_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_speed1x_hover")
+text = "4x"
+
+[node name="Button" type="AudioStreamPlayer2D" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/SpeedSection/SpeedButtons"]
+position = Vector2(90, 0)
+stream = ExtResource("4_0w5g7")
+volume_db = -20.0
+
+[node name="FontSection" type="VBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FontLabel" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/FontSection"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Font Style"
+vertical_alignment = 1
+
+[node name="FontButtons" type="HBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/FontSection"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="FontPixel" type="Button" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/FontSection/FontButtons"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_speed1x_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_speed1x_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_speed1x_hover")
+text = "Pixel"
+
+[node name="FontNormal" type="Button" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/FontSection/FontButtons"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_speed1x_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_speed1x_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_speed1x_hover")
+text = "Normal"
+
+[node name="Button" type="AudioStreamPlayer2D" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/FontSection/FontButtons"]
+position = Vector2(130, 0)
+stream = ExtResource("4_0w5g7")
+volume_db = -20.0
+
+[node name="ControlsSection" type="VBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ControlsLabel" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/ControlsSection"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Controls"
+vertical_alignment = 1
+
+[node name="ControlsList" type="VBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/ControlsSection"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LeftClickLabel" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/ControlsSection/ControlsList"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 18
+text = "• Left Click - Interact with cards and UI"
+vertical_alignment = 1
+
+[node name="RightClickLabel" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/ControlsSection/ControlsList"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 18
+text = "• Right Click - Enlarge card for details"
+vertical_alignment = 1
+
+[node name="AdminSection" type="VBoxContainer" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AdminLabel" type="Label" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/AdminSection"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Admin Tools (Playtesting)"
+vertical_alignment = 1
+
+[node name="SpawnTestUnitsButton" type="Button" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/AdminSection"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_speed1x_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_speed1x_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_speed1x_hover")
+text = "Spawn 6x 50/50 Units"
+
+[node name="SkipToBossButton" type="Button" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/AdminSection"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_speed1x_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_speed1x_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_speed1x_hover")
+text = "Skip to Next Boss"
+
+[node name="Button" type="AudioStreamPlayer2D" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/AdminSection"]
+position = Vector2(135, 40)
+stream = ExtResource("4_0w5g7")
+volume_db = -20.0
+
+[node name="Control" type="Control" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_speed1x_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_speed1x_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_speed1x_hover")
+text = "Back"
+
+[node name="Button" type="AudioStreamPlayer2D" parent="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/BackButton"]
+stream = ExtResource("4_0w5g7")
+volume_db = -20.0
+
+[connection signal="pressed" from="SettingsPanel/NinePatchRect/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_pressed"]

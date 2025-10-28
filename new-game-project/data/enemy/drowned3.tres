@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=10 format=3 uid="uid://c1ay6w0w885nd"]
+
+[ext_resource type="Script" uid="uid://crbjf0i6q7xqi" path="res://data/enemy/enemy_stats.gd" id="1_f6mcd"]
+[ext_resource type="Texture2D" uid="uid://cumi1ghusvkh4" path="res://assets/avatars/11_enemy_frame.png" id="2_f6mcd"]
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="3_rqk2b"]
+[ext_resource type="Resource" uid="uid://chdndfci46lxj" path="res://data/units/enemies/e_magma_sentinel.tres" id="4_e3xsi"]
+[ext_resource type="Resource" uid="uid://b8ba81idq7e5n" path="res://data/units/combined/coral_colossus.tres" id="5_rqk2b"]
+[ext_resource type="PackedScene" uid="uid://kw75paqc6xoo" path="res://scenes/unit/MagmaSentinelUnit.tscn" id="6_e3xsi"]
+[ext_resource type="Resource" uid="uid://drdktlcrfcjfq" path="res://data/units/base/flame_imp.tres" id="6_j0pxa"]
+[ext_resource type="PackedScene" uid="uid://dlvlrr7m0m6kt" path="res://scenes/unit/CoralColossusUnit.tscn" id="7_j0pxa"]
+[ext_resource type="PackedScene" uid="uid://calac11tun34t" path="res://scenes/unit/FlameImpUnit.tscn" id="9_2qhm7"]
+
+[resource]
+script = ExtResource("1_f6mcd")
+skin = ExtResource("2_f6mcd")
+units = Array[PackedScene]([ExtResource("6_e3xsi"), ExtResource("7_j0pxa"), ExtResource("6_e3xsi"), ExtResource("9_2qhm7"), ExtResource("9_2qhm7"), ExtResource("9_2qhm7")])
+unit_stats = Array[ExtResource("3_rqk2b")]([ExtResource("4_e3xsi"), ExtResource("5_rqk2b"), ExtResource("4_e3xsi"), ExtResource("6_j0pxa"), ExtResource("6_j0pxa"), ExtResource("6_j0pxa")])
+metadata/_custom_type_script = "uid://crbjf0i6q7xqi"

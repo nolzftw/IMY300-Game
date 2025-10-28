@@ -1,0 +1,296 @@
+[gd_scene load_steps=31 format=3 uid="uid://bgok4ypq3xs5u"]
+
+[ext_resource type="Script" uid="uid://efm64ucm2nxo" path="res://scenes/game_flow_manager/game_flow_manager.gd" id="1_wiyfw"]
+[ext_resource type="Texture2D" uid="uid://c5xrec5k25gbs" path="res://assets/backgrounds/flow_menu.png" id="2_fmoox"]
+[ext_resource type="Script" uid="uid://ckiog3kedx0ga" path="res://components/play_area.gd" id="2_wiyfw"]
+[ext_resource type="Texture2D" uid="uid://cm6jq716vy7f7" path="res://assets/backgrounds/board_full.png" id="3_16ghk"]
+[ext_resource type="Script" uid="uid://8s6aqpp1oiic" path="res://components/unit_grid.gd" id="3_ftcp3"]
+[ext_resource type="Script" uid="uid://d3pjknjfj6ynk" path="res://components/unit_mover.gd" id="4_fmoox"]
+[ext_resource type="AudioStream" uid="uid://b6bsirdl0fsnl" path="res://assets/sfx/place_on_board.mp3" id="5_1hjlv"]
+[ext_resource type="Texture2D" uid="uid://bvixmsbboiyfu" path="res://assets/buttons/gameflow_spritesheet.png" id="5_16ghk"]
+[ext_resource type="Script" uid="uid://cxcur3lg0d5d7" path="res://components/unit_spawner.gd" id="6_c4sdh"]
+[ext_resource type="Script" uid="uid://dsyf78p28rgua" path="res://components/camera_shake.gd" id="7_shake"]
+[ext_resource type="AudioStream" uid="uid://clci5jduvai6c" path="res://assets/sfx/button.mp3" id="8_1hjlv"]
+[ext_resource type="Script" uid="uid://bma27uxgvks5h" path="res://scenes/game_flow_manager/fight_button.gd" id="8_ml3ms"]
+[ext_resource type="Script" uid="uid://c1wy5c5uiq8yq" path="res://scenes/game_flow_manager/combine_button.gd" id="11_8042t"]
+[ext_resource type="Script" uid="uid://2xk01l6ydokn" path="res://scenes/game_flow_manager/shop_button.gd" id="12_apqci"]
+[ext_resource type="PackedScene" uid="uid://dh2dbq6xklqss" path="res://scenes/tutorial/tutorial_popup.tscn" id="14_c5ac8"]
+[ext_resource type="FontFile" uid="uid://c5dxgygsn4b18" path="res://assets/font/calamity.otf" id="15_font"]
+[ext_resource type="AudioStream" uid="uid://bpuph4mbhadet" path="res://assets/sfx/music/flow_ambient.mp3" id="16_8b3oi"]
+[ext_resource type="PackedScene" uid="uid://mjeccl8wlksj" path="res://scenes/ui/in_game_ui.tscn" id="18_16ghk"]
+
+[sub_resource type="Animation" id="Animation_ml3ms"]
+resource_name = "flowmenu_idle"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_16ghk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8042t"]
+_data = {
+&"Flowmenu_idle": SubResource("Animation_ml3ms"),
+&"RESET": SubResource("Animation_16ghk")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16ghk"]
+atlas = ExtResource("5_16ghk")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6pfo"]
+atlas = ExtResource("5_16ghk")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j3462"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16ghk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6pfo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1ent"]
+atlas = ExtResource("5_16ghk")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sfnn"]
+atlas = ExtResource("5_16ghk")
+region = Rect2(100, 200, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57s7h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1ent")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sfnn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4f4o0"]
+atlas = ExtResource("5_16ghk")
+region = Rect2(0, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1wa1"]
+atlas = ExtResource("5_16ghk")
+region = Rect2(100, 300, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uu4ui"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4f4o0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1wa1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="GameFlowManager" type="Node2D"]
+script = ExtResource("1_wiyfw")
+
+[node name="FlowMenuAnimation" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("2_fmoox")
+
+[node name="FlowMenuAnimation" type="AnimationPlayer" parent="FlowMenuAnimation"]
+libraries = {
+&"": SubResource("AnimationLibrary_8042t")
+}
+
+[node name="Board" type="TextureRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_16ghk")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_left = 846.0
+offset_top = 158.00002
+offset_right = 1260.0
+offset_bottom = 258.0
+scale = Vector2(1.8, 1.8)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+metadata/_edit_lock_ = true
+
+[node name="CombineButton" type="TextureButton" parent="HBoxContainer"]
+custom_minimum_size = Vector2(188, 100)
+layout_mode = 2
+script = ExtResource("11_8042t")
+
+[node name="CombineAnimation" type="AnimatedSprite2D" parent="HBoxContainer/CombineButton"]
+position = Vector2(94, 51)
+sprite_frames = SubResource("SpriteFrames_j3462")
+
+[node name="Button" type="AudioStreamPlayer2D" parent="HBoxContainer/CombineButton"]
+stream = ExtResource("8_1hjlv")
+volume_db = -20.0
+
+[node name="ShopMargin" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/ShopMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Seperator" type="Control" parent="HBoxContainer/ShopMargin/VBoxContainer"]
+layout_mode = 2
+
+[node name="ShopButton" type="TextureButton" parent="HBoxContainer/ShopMargin/VBoxContainer"]
+custom_minimum_size = Vector2(87, 62)
+layout_mode = 2
+script = ExtResource("12_apqci")
+
+[node name="ShopAnimation" type="AnimatedSprite2D" parent="HBoxContainer/ShopMargin/VBoxContainer/ShopButton"]
+position = Vector2(43, 35)
+sprite_frames = SubResource("SpriteFrames_57s7h")
+
+[node name="Button" type="AudioStreamPlayer2D" parent="HBoxContainer/ShopMargin/VBoxContainer/ShopButton"]
+scale = Vector2(2, 2)
+stream = ExtResource("8_1hjlv")
+volume_db = -20.0
+
+[node name="FightMargin" type="MarginContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/FightMargin"]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="Seperator" type="Control" parent="HBoxContainer/FightMargin/VBoxContainer"]
+layout_mode = 2
+
+[node name="FightButton" type="TextureButton" parent="HBoxContainer/FightMargin/VBoxContainer"]
+custom_minimum_size = Vector2(99, 74)
+layout_mode = 2
+script = ExtResource("8_ml3ms")
+
+[node name="FightAnimation" type="AnimatedSprite2D" parent="HBoxContainer/FightMargin/VBoxContainer/FightButton"]
+position = Vector2(50, 50)
+sprite_frames = SubResource("SpriteFrames_uu4ui")
+
+[node name="Button" type="AudioStreamPlayer2D" parent="HBoxContainer/FightMargin/VBoxContainer/FightButton"]
+stream = ExtResource("8_1hjlv")
+volume_db = -20.0
+
+[node name="inGameUI" parent="." instance=ExtResource("18_16ghk")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="PlayArea" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(337, 550)
+script = ExtResource("2_wiyfw")
+unit_grid = NodePath("PlayerUnitGrid")
+cell_size = Vector2(209, 305)
+area_type = "board"
+metadata/_edit_lock_ = true
+
+[node name="PlayerUnitGrid" type="Node2D" parent="PlayArea"]
+script = ExtResource("3_ftcp3")
+size = Vector2i(6, 1)
+
+[node name="HandArea" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(-1000, -1000)
+script = ExtResource("2_wiyfw")
+unit_grid = NodePath("HandUnitGrid")
+cell_size = Vector2(209, 305)
+area_type = "hand"
+metadata/_edit_lock_ = true
+
+[node name="HandUnitGrid" type="Node2D" parent="HandArea"]
+script = ExtResource("3_ftcp3")
+size = Vector2i(6, 1)
+
+[node name="UnitMover" type="Node" parent="."]
+script = ExtResource("4_fmoox")
+play_area_paths = Array[NodePath]([NodePath("../HandArea"), NodePath("../PlayArea")])
+
+[node name="Place" type="AudioStreamPlayer2D" parent="UnitMover"]
+stream = ExtResource("5_1hjlv")
+volume_db = -10.0
+
+[node name="UnitSpawner" type="Node" parent="." node_paths=PackedStringArray("hand_area")]
+script = ExtResource("6_c4sdh")
+hand_area = NodePath("../HandArea")
+
+[node name="TutorialPopup" parent="." instance=ExtResource("14_c5ac8")]
+offset_left = -214.0
+offset_top = -163.0
+offset_right = -214.0
+offset_bottom = -163.0
+
+[node name="TutorialLabel" type="Label" parent="TutorialPopup"]
+clip_contents = true
+layout_mode = 0
+offset_left = -188.0
+offset_top = -28.0
+offset_right = 183.09
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_font")
+theme_override_font_sizes/font_size = 40
+autowrap_mode = 2
+
+[node name="Ambience" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("16_8b3oi")
+autoplay = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+script = ExtResource("7_shake")
+
+[node name="BlockInput" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="BlockInput"]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.012920001, 0.012920001, 0.012920001, 0)
+
+[connection signal="pressed" from="HBoxContainer/CombineButton" to="." method="_on_combine_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/ShopMargin/VBoxContainer/ShopButton" to="." method="_on_shop_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/FightMargin/VBoxContainer/FightButton" to="." method="_on_fight_button_pressed"]

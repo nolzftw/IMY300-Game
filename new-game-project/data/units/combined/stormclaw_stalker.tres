@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=4 format=3 uid="uid://cq1r7tatbu6vx"]
+
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="1_stalker"]
+[ext_resource type="Texture2D" uid="uid://jr0fq5u6wnw" path="res://assets/units/Stormclaw_Stalker.png" id="2_stalker"]
+[ext_resource type="PackedScene" uid="uid://bvudyf23lhft4" path="res://scenes/unit/StormclawStalkerUnit.tscn" id="3_stalker"]
+
+[resource]
+script = ExtResource("1_stalker")
+name = "Stormclaw Stalker"
+unit_scene = ExtResource("3_stalker")
+gold_cost = 3
+attack = 6
+health = 8
+pool_count = 1
+tier = 5
+skin = ExtResource("2_stalker")
+description = "Attacks twice per turn"
+base_attack = 6
+base_health = 8
+metadata/_custom_type_script = "uid://d2inypj55y68q"

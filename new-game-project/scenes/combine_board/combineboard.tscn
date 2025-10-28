@@ -1,0 +1,437 @@
+[gd_scene load_steps=41 format=3 uid="uid://cc03g1urqt55u"]
+
+[ext_resource type="Texture2D" uid="uid://yreyrph44857" path="res://assets/buttons/combine_button_spritesheet.png" id="1_ast70"]
+[ext_resource type="Texture2D" uid="uid://cefn0xha7tq81" path="res://assets/backgrounds/combine_board.png" id="1_fmpw1"]
+[ext_resource type="Script" uid="uid://bxly6af3ih845" path="res://scenes/combine_board/combineboard.gd" id="1_gbvu2"]
+[ext_resource type="Script" uid="uid://dsli3x81jfhxp" path="res://scenes/combine_board/combine_button.gd" id="2_ar1ei"]
+[ext_resource type="Texture2D" uid="uid://cm6jq716vy7f7" path="res://assets/backgrounds/board_full.png" id="3_b5d21"]
+[ext_resource type="Script" uid="uid://ckiog3kedx0ga" path="res://components/play_area.gd" id="4_7n45d"]
+[ext_resource type="Texture2D" uid="uid://dlxiv5tb3ixoa" path="res://assets/units/frame_gem.png" id="4_bp0kp"]
+[ext_resource type="AudioStream" uid="uid://bx3b8mhreedym" path="res://assets/sfx/combine_success.mp3" id="5_7ypw6"]
+[ext_resource type="Script" uid="uid://8s6aqpp1oiic" path="res://components/unit_grid.gd" id="5_a4yca"]
+[ext_resource type="Script" uid="uid://d3pjknjfj6ynk" path="res://components/unit_mover.gd" id="6_a4yca"]
+[ext_resource type="AudioStream" uid="uid://clci5jduvai6c" path="res://assets/sfx/button.mp3" id="6_rfmli"]
+[ext_resource type="Script" uid="uid://cxcur3lg0d5d7" path="res://components/unit_spawner.gd" id="7_lw3kx"]
+[ext_resource type="AudioStream" uid="uid://c3ls56f3fb6c6" path="res://assets/sfx/error.mp3" id="7_wleyx"]
+[ext_resource type="AudioStream" uid="uid://b6bsirdl0fsnl" path="res://assets/sfx/place_on_board.mp3" id="8_ixr8y"]
+[ext_resource type="AudioStream" uid="uid://dnv0weiv854v2" path="res://assets/sfx/necromancer_combine_ambience.mp3" id="9_gbvu2"]
+[ext_resource type="PackedScene" uid="uid://mjeccl8wlksj" path="res://scenes/ui/in_game_ui.tscn" id="10_ypu1p"]
+[ext_resource type="PackedScene" uid="uid://dh2dbq6xklqss" path="res://scenes/tutorial/tutorial_popup.tscn" id="14_2bdk0"]
+[ext_resource type="Script" uid="uid://dsyf78p28rgua" path="res://components/camera_shake.gd" id="16_shake"]
+[ext_resource type="FontFile" uid="uid://c5dxgygsn4b18" path="res://assets/font/calamity.otf" id="18_12jri"]
+[ext_resource type="Texture2D" uid="uid://olxlpg20w7ce" path="res://assets/buttons/menu_spritesheet.png" id="19_next"]
+[ext_resource type="Script" uid="uid://d1dk65tniecni" path="res://scenes/combine_board/next_button.gd" id="20_next"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bp0kp"]
+atlas = ExtResource("1_fmpw1")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12jri"]
+atlas = ExtResource("1_fmpw1")
+region = Rect2(1920, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65qos"]
+atlas = ExtResource("1_fmpw1")
+region = Rect2(3840, 0, 1920, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y4wuk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bp0kp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12jri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65qos")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2qvv"]
+atlas = ExtResource("4_bp0kp")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfi1q"]
+atlas = ExtResource("4_bp0kp")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjxaf"]
+atlas = ExtResource("4_bp0kp")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hglv4"]
+atlas = ExtResource("4_bp0kp")
+region = Rect2(90, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bp0kp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2qvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfi1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjxaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hglv4")
+}],
+"loop": true,
+"name": &"Gem",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmpw1"]
+atlas = ExtResource("1_ast70")
+
+[sub_resource type="Animation" id="Animation_7n45d"]
+resource_name = "Combine_hover"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_fmpw1"]
+resource_name = "Combine_idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_ar1ei"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ar1ei"]
+_data = {
+&"Combine_hover": SubResource("Animation_7n45d"),
+&"Combine_idle": SubResource("Animation_fmpw1"),
+&"RESET": SubResource("Animation_ar1ei")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_border"]
+bg_color = Color(0.25, 0.25, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Animation" id="Animation_y4wuk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_dd6q5"]
+resource_name = "next_hover"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [26, 27]
+}
+
+[sub_resource type="Animation" id="Animation_65qos"]
+resource_name = "next_idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [24]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l2eq7"]
+_data = {
+&"RESET": SubResource("Animation_y4wuk"),
+&"next_hover": SubResource("Animation_dd6q5"),
+&"next_idle": SubResource("Animation_65qos")
+}
+
+[node name="Combineboard" type="Node2D"]
+script = ExtResource("1_gbvu2")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="CombineAnimation" type="AnimatedSprite2D" parent="Visuals"]
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_y4wuk")
+
+[node name="Board" type="TextureRect" parent="Visuals"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_b5d21")
+
+[node name="Gem" type="AnimatedSprite2D" parent="Visuals"]
+position = Vector2(960, 236)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_bp0kp")
+animation = &"Gem"
+
+[node name="CombineButton" type="TextureButton" parent="." node_paths=PackedStringArray("slot_one_area", "slot_two_area", "hand_area", "combined_slot_area", "unit_spawner")]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 748.0
+offset_top = 404.0
+offset_right = 1186.0
+offset_bottom = 514.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("2_ar1ei")
+slot_one_area = NodePath("../SlotOne")
+slot_two_area = NodePath("../SlotTwo")
+hand_area = NodePath("../HandArea")
+combined_slot_area = NodePath("../CombinedSlot")
+unit_spawner = NodePath("../UnitSpawner")
+metadata/_edit_lock_ = true
+
+[node name="CombineSprite" type="Sprite2D" parent="CombineButton"]
+position = Vector2(219, 55)
+texture = SubResource("AtlasTexture_fmpw1")
+hframes = 4
+vframes = 4
+
+[node name="CombineAnimation" type="AnimationPlayer" parent="CombineButton/CombineSprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_ar1ei")
+}
+
+[node name="Combination" type="AudioStreamPlayer2D" parent="CombineButton"]
+stream = ExtResource("5_7ypw6")
+volume_db = -10.0
+
+[node name="Button" type="AudioStreamPlayer2D" parent="CombineButton"]
+stream = ExtResource("6_rfmli")
+volume_db = -20.0
+
+[node name="Error" type="AudioStreamPlayer2D" parent="CombineButton"]
+stream = ExtResource("7_wleyx")
+volume_db = -10.0
+
+[node name="SlotOne" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(710, 82)
+script = ExtResource("4_7n45d")
+unit_grid = NodePath("SlotOneGrid")
+cell_size = Vector2(178, 300)
+area_type = "slotone"
+metadata/_edit_lock_ = true
+
+[node name="SlotOneGrid" type="Node2D" parent="SlotOne"]
+script = ExtResource("5_a4yca")
+size = Vector2i(1, 1)
+metadata/_edit_lock_ = true
+
+[node name="SlotTwo" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(1012, 82)
+script = ExtResource("4_7n45d")
+unit_grid = NodePath("SlotTwoGrid")
+cell_size = Vector2(178, 300)
+area_type = "slottwo"
+metadata/_edit_lock_ = true
+
+[node name="SlotTwoGrid" type="Node2D" parent="SlotTwo"]
+script = ExtResource("5_a4yca")
+size = Vector2i(1, 1)
+
+[node name="CombinedSlot" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(-1000, -1000)
+script = ExtResource("4_7n45d")
+unit_grid = NodePath("CombinedUnitGrid")
+cell_size = Vector2(178, 300)
+area_type = "combined_slot"
+metadata/_custom_type_script = "uid://ckiog3kedx0ga"
+metadata/_edit_lock_ = true
+
+[node name="SlotBorder" type="Panel" parent="CombinedSlot"]
+offset_left = 6.0
+offset_top = -17.0
+offset_right = 194.0
+offset_bottom = 293.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_border")
+
+[node name="CombinedUnitGrid" type="Node2D" parent="CombinedSlot"]
+position = Vector2(-11, -15)
+script = ExtResource("5_a4yca")
+size = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://8s6aqpp1oiic"
+
+[node name="PlayArea" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(337, 550)
+script = ExtResource("4_7n45d")
+unit_grid = NodePath("PlayerUnitGrid")
+cell_size = Vector2(209, 305)
+area_type = "board"
+metadata/_edit_lock_ = true
+
+[node name="PlayerUnitGrid" type="Node2D" parent="PlayArea"]
+script = ExtResource("5_a4yca")
+size = Vector2i(6, 1)
+
+[node name="inGameUI" parent="." instance=ExtResource("10_ypu1p")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 0
+
+[node name="HandArea" type="Node2D" parent="." node_paths=PackedStringArray("unit_grid")]
+position = Vector2(-1000, -1000)
+script = ExtResource("4_7n45d")
+unit_grid = NodePath("HandUnitGrid")
+cell_size = Vector2(209, 305)
+area_type = "hand"
+metadata/_edit_lock_ = true
+
+[node name="HandUnitGrid" type="Node2D" parent="HandArea"]
+script = ExtResource("5_a4yca")
+size = Vector2i(6, 1)
+
+[node name="UnitMover" type="Node" parent="."]
+script = ExtResource("6_a4yca")
+play_area_paths = Array[NodePath]([NodePath("../HandArea"), NodePath("../PlayArea"), NodePath("../SlotOne"), NodePath("../SlotTwo"), NodePath("../CombinedSlot")])
+
+[node name="Place" type="AudioStreamPlayer2D" parent="UnitMover"]
+stream = ExtResource("8_ixr8y")
+volume_db = -10.0
+
+[node name="UnitSpawner" type="Node" parent="." node_paths=PackedStringArray("hand_area", "board_area")]
+script = ExtResource("7_lw3kx")
+hand_area = NodePath("../HandArea")
+board_area = NodePath("../PlayArea")
+
+[node name="Ambience" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_gbvu2")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true
+
+[node name="TutorialPopup" parent="." instance=ExtResource("14_2bdk0")]
+offset_left = 213.0
+offset_top = -126.0
+offset_right = 213.0
+offset_bottom = -126.0
+
+[node name="TutorialText" type="Label" parent="TutorialPopup"]
+layout_mode = 0
+offset_left = -184.0
+offset_top = -46.0
+offset_right = 181.755
+offset_bottom = -23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("18_12jri")
+theme_override_font_sizes/font_size = 40
+autowrap_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+script = ExtResource("16_shake")
+
+[node name="NextButton" type="TextureButton" parent="."]
+offset_left = 1615.0
+offset_top = 462.0
+offset_right = 1807.0
+offset_bottom = 558.0
+script = ExtResource("20_next")
+
+[node name="FightSprite" type="Sprite2D" parent="NextButton"]
+position = Vector2(96, 48)
+texture = ExtResource("19_next")
+hframes = 4
+vframes = 7
+frame = 4
+region_enabled = true
+region_rect = Rect2(0, 0, 768, 672)
+
+[node name="FightAnimation" type="AnimationPlayer" parent="NextButton/FightSprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_l2eq7")
+}
+
+[node name="Button" type="AudioStreamPlayer2D" parent="NextButton"]
+stream = ExtResource("6_rfmli")
+volume_db = -20.0
+
+[node name="BlockInput" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="BlockInput"]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.012920001, 0.012920001, 0.012920001, 0)
+
+[connection signal="mouse_entered" from="CombineButton" to="CombineButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CombineButton" to="CombineButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="CombineButton" to="CombineButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="NextButton" to="NextButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="NextButton" to="NextButton" method="_on_mouse_exited"]
+[connection signal="next_pressed" from="NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="NextButton" to="NextButton" method="_on_pressed"]

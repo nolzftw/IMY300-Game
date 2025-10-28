@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=14 format=3 uid="uid://yccf62m8aopi"]
+
+[ext_resource type="Script" uid="uid://crbjf0i6q7xqi" path="res://data/enemy/enemy_stats.gd" id="1_lqex2"]
+[ext_resource type="Texture2D" uid="uid://cumi1ghusvkh4" path="res://assets/avatars/11_enemy_frame.png" id="2_lqex2"]
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="3_jsce4"]
+[ext_resource type="Resource" uid="uid://bjvtaq04e8y0p" path="res://data/units/enemies/e_steam_djinn.tres" id="4_tbvxf"]
+[ext_resource type="Resource" uid="uid://ulk7yoqjjh53" path="res://data/units/base/storm_harpy.tres" id="4_vmir0"]
+[ext_resource type="Resource" uid="uid://cwplf0fisypoh" path="res://data/units/base/moss_troll.tres" id="6_5uxj1"]
+[ext_resource type="Resource" uid="uid://bsu6pqcmay4jh" path="res://data/units/combined/bog_leviathan.tres" id="6_b8rux"]
+[ext_resource type="Resource" uid="uid://24ojvr82jtob" path="res://data/units/base/rat.tres" id="8_snmct"]
+[ext_resource type="PackedScene" uid="uid://cxthar8txc404" path="res://scenes/unit/StormHarpyUnit.tscn" id="9_rbgg5"]
+[ext_resource type="PackedScene" uid="uid://dfgv6quigunb5" path="res://scenes/unit/MossTrollUnit.tscn" id="11_kj7rc"]
+[ext_resource type="PackedScene" uid="uid://c6hijib4jfvxd" path="res://scenes/unit/BogLeviathanUnit.tscn" id="11_snmct"]
+[ext_resource type="PackedScene" uid="uid://cx16f8dnqsga" path="res://scenes/unit/SteamDjinnUnit.tscn" id="12_ryt00"]
+[ext_resource type="PackedScene" uid="uid://ctjoppicivqw7" path="res://scenes/unit/RatUnit.tscn" id="13_186ff"]
+
+[resource]
+script = ExtResource("1_lqex2")
+skin = ExtResource("2_lqex2")
+units = Array[PackedScene]([ExtResource("12_ryt00"), ExtResource("9_rbgg5"), ExtResource("11_snmct"), ExtResource("11_kj7rc"), ExtResource("13_186ff"), ExtResource("11_kj7rc")])
+unit_stats = Array[ExtResource("3_jsce4")]([ExtResource("4_tbvxf"), ExtResource("4_vmir0"), ExtResource("6_b8rux"), ExtResource("6_5uxj1"), ExtResource("8_snmct"), ExtResource("6_5uxj1")])
+metadata/_custom_type_script = "uid://crbjf0i6q7xqi"

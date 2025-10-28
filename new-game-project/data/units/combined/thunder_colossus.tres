@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UnitStats" load_steps=4 format=3 uid="uid://cnv8y2u3p4qjx"]
+
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="1_thunder"]
+[ext_resource type="Texture2D" uid="uid://bprn6e7ttxfw2" path="res://assets/units/Thunder_Colossus.png" id="2_b1v7u"]
+[ext_resource type="PackedScene" uid="uid://c5j2xh7m8latp" path="res://scenes/unit/ThunderColossusUnit.tscn" id="3_thunder"]
+
+[resource]
+script = ExtResource("1_thunder")
+name = "Thunder Colossus"
+unit_scene = ExtResource("3_thunder")
+gold_cost = 3
+attack = 5
+health = 12
+pool_count = 1
+tier = 5
+skin = ExtResource("2_b1v7u")
+description = "Setup Phase: Grant adjacent allies a shield that absorbs 2 damage."
+base_attack = 5
+base_health = 12
+metadata/_custom_type_script = "uid://d2inypj55y68q"

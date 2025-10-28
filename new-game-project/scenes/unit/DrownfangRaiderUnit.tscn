@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6rbow86y7ycm"]
+
+[ext_resource type="PackedScene" uid="uid://mmpc3j84035o" path="res://scenes/unit/unit.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bt8qldi21bk4o" path="res://scenes/unit/drownfangraider_unit.gd" id="2_script"]
+
+[node name="DrownfangRaiderUnit" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Name" parent="Stats/TextContent/VBoxContainer" index="0"]
+text = "Drownfang Raider"
+
+[node name="Description" parent="Stats/TextContent/VBoxContainer" index="1"]
+text = "Depths Empowerment: Give a unit +1/+1 and Submerge (first death becomes 1 HP instead)"

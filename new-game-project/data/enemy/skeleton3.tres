@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=6 format=3 uid="uid://d3aja8j6efsoe"]
+
+[ext_resource type="Script" uid="uid://crbjf0i6q7xqi" path="res://data/enemy/enemy_stats.gd" id="1_ry2b1"]
+[ext_resource type="Texture2D" uid="uid://d0tp2hng4vwlg" path="res://assets/avatars/21_enemy_frame.png" id="2_ry2b1"]
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="3_bgp5q"]
+[ext_resource type="Resource" uid="uid://7jakab4mbvmo" path="res://data/units/enemies/e_magma_3.tres" id="4_ry2b1"]
+[ext_resource type="PackedScene" uid="uid://kw75paqc6xoo" path="res://scenes/unit/MagmaSentinelUnit.tscn" id="5_kgawe"]
+
+[resource]
+script = ExtResource("1_ry2b1")
+skin = ExtResource("2_ry2b1")
+units = Array[PackedScene]([ExtResource("5_kgawe"), ExtResource("5_kgawe"), ExtResource("5_kgawe"), ExtResource("5_kgawe"), ExtResource("5_kgawe"), ExtResource("5_kgawe")])
+unit_stats = Array[ExtResource("3_bgp5q")]([ExtResource("4_ry2b1"), ExtResource("4_ry2b1"), ExtResource("4_ry2b1"), ExtResource("4_ry2b1"), ExtResource("4_ry2b1"), ExtResource("4_ry2b1")])
+metadata/_custom_type_script = "uid://crbjf0i6q7xqi"

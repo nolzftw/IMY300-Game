@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=12 format=3 uid="uid://bc7avrfossqwa"]
+
+[ext_resource type="Script" uid="uid://crbjf0i6q7xqi" path="res://data/enemy/enemy_stats.gd" id="1_cxcb3"]
+[ext_resource type="Texture2D" uid="uid://iuh780u31r7" path="res://assets/avatars/12_boss_frame.png" id="2_cxcb3"]
+[ext_resource type="Script" uid="uid://d2inypj55y68q" path="res://data/units/unit_stats.gd" id="3_bd2y5"]
+[ext_resource type="Resource" uid="uid://c8lam5n2p7q1r" path="res://data/units/base/tide_serpent.tres" id="4_rokd1"]
+[ext_resource type="Resource" uid="uid://co8gr1xy3kq4o" path="res://data/units/combined/bogbound_colossus.tres" id="5_bsgvq"]
+[ext_resource type="Resource" uid="uid://clsabsgvaplfd" path="res://data/units/combined/ashfang_scoundrel.tres" id="6_yaqof"]
+[ext_resource type="Resource" uid="uid://cmdipt3vukvse" path="res://data/units/combined/blightflame_shaman.tres" id="7_v5hsd"]
+[ext_resource type="PackedScene" uid="uid://bx70aw2v5n8m3" path="res://scenes/unit/TideSerpentUnit.tscn" id="8_faygd"]
+[ext_resource type="PackedScene" uid="uid://3mgoq14i7xyh" path="res://scenes/unit/BogboundColossus.tscn" id="9_8md6x"]
+[ext_resource type="PackedScene" uid="uid://dmo60hntg2ls6" path="res://scenes/unit/AshfangScoundrelUnit.tscn" id="10_avje5"]
+[ext_resource type="PackedScene" uid="uid://pd4fdsvjq2pe" path="res://scenes/unit/BlightflameShaman.tscn" id="11_hl0pm"]
+
+[resource]
+script = ExtResource("1_cxcb3")
+skin = ExtResource("2_cxcb3")
+is_boss = true
+boss_name = "Dread Admiral Brine"
+boss_effect_type = 4
+units = Array[PackedScene]([ExtResource("8_faygd"), ExtResource("9_8md6x"), ExtResource("10_avje5"), ExtResource("10_avje5"), ExtResource("11_hl0pm"), ExtResource("8_faygd")])
+unit_stats = Array[ExtResource("3_bd2y5")]([ExtResource("4_rokd1"), ExtResource("5_bsgvq"), ExtResource("6_yaqof"), ExtResource("6_yaqof"), ExtResource("7_v5hsd"), ExtResource("4_rokd1")])
+metadata/_custom_type_script = "uid://crbjf0i6q7xqi"

@@ -1,0 +1,632 @@
+[gd_scene load_steps=47 format=3 uid="uid://mjeccl8wlksj"]
+
+[ext_resource type="Script" uid="uid://35uui5x5446x" path="res://scenes/ui/in_game_ui.gd" id="1_qvqbd"]
+[ext_resource type="Texture2D" uid="uid://bogodry0ys31q" path="res://assets/ui/Mediavel.png" id="1_uyty4"]
+[ext_resource type="Script" uid="uid://bv14lwj72eaeo" path="res://scenes/ui/button_menu.gd" id="2_4db6k"]
+[ext_resource type="Script" uid="uid://c8bmd8ik6kh5l" path="res://scenes/ui/family_tracker.gd" id="2_tracker"]
+[ext_resource type="LabelSettings" uid="uid://e0n3k842yo0q" path="res://assets/font/font_dungeon.tres" id="3_s3j3l"]
+[ext_resource type="Texture2D" uid="uid://bxvnsqfsenlnl" path="res://assets/avatars/Player_avatar.png" id="4_3nhwc"]
+[ext_resource type="Texture2D" uid="uid://d12ype8cwp1o8" path="res://assets/backgrounds/board_bag.png" id="4_qvqbd"]
+[ext_resource type="Texture2D" uid="uid://ddeiicigc3vy6" path="res://assets/miscellaneous/16xHeart.png" id="5_5y6qm"]
+[ext_resource type="Texture2D" uid="uid://saxy27536lr1" path="res://assets/icons/icons_family.png" id="7_spc33"]
+[ext_resource type="Texture2D" uid="uid://c11ux0fg85xg2" path="res://assets/backgrounds/flow_cave.png" id="10_splfo"]
+[ext_resource type="Texture2D" uid="uid://4u6pavavhcd7" path="res://assets/ui/map_placeholder.png" id="11_i8k7l"]
+[ext_resource type="Texture2D" uid="uid://db5vu443m88w3" path="res://assets/icons/icon_maps_green.png" id="11_ulc1b"]
+[ext_resource type="Texture2D" uid="uid://dg4vk0bh7peeq" path="res://assets/icons/icon_maps_blue.png" id="12_vhre1"]
+[ext_resource type="Texture2D" uid="uid://ncud5lw1u8wt" path="res://assets/icons/icon_maps_glitch.png" id="13_qyg60"]
+[ext_resource type="Texture2D" uid="uid://c2igc3ovb3jug" path="res://assets/ui/bag_spritesheet.png" id="13_sy304"]
+[ext_resource type="Texture2D" uid="uid://bc4t31onprl0k" path="res://assets/icons/focus.png" id="14_qyg60"]
+[ext_resource type="Texture2D" uid="uid://dq3tbi1mk82kl" path="res://assets/icons/icon_harpy.png" id="15_025po"]
+[ext_resource type="Texture2D" uid="uid://660prr00jqm6" path="res://assets/icons/icon_necromancer.png" id="17_mexbj"]
+[ext_resource type="Animation" uid="uid://vbmpb1fxr3lp" path="res://assets/animations/1-2.res" id="18_j3b8l"]
+[ext_resource type="Animation" uid="uid://dwvfsr04cjrqv" path="res://assets/animations/1-3.res" id="19_hc3x3"]
+[ext_resource type="Animation" uid="uid://icl8w5rwjpwc" path="res://assets/animations/1-4.res" id="20_025po"]
+[ext_resource type="Animation" uid="uid://wgvydxrtsq28" path="res://assets/animations/2-1.res" id="21_oo1a1"]
+[ext_resource type="Animation" uid="uid://dkff5icknlbsu" path="res://assets/animations/2-2.res" id="22_cxdun"]
+[ext_resource type="Animation" uid="uid://cv32akwtdbs6h" path="res://assets/animations/2-3.res" id="23_1fyp7"]
+[ext_resource type="Animation" uid="uid://b5w8vkya2bsgb" path="res://assets/animations/2-4.res" id="24_kvb6y"]
+[ext_resource type="Animation" uid="uid://bat74vmflyxj7" path="res://assets/animations/3-1.res" id="25_m3i8w"]
+[ext_resource type="Animation" uid="uid://bhrauy73u1ga5" path="res://assets/animations/3-2.res" id="26_07d5x"]
+[ext_resource type="Animation" uid="uid://dqyvhm0gquyiu" path="res://assets/animations/3-3.res" id="27_pdjph"]
+[ext_resource type="Texture2D" uid="uid://c5lrxi1vgsilr" path="res://assets/icons/icon_bosses.png" id="28_hc3x3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eeonk"]
+texture = ExtResource("1_uyty4")
+region_rect = Rect2(161, 497, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qvqbd"]
+texture = ExtResource("1_uyty4")
+region_rect = Rect2(177, 498, 14, 13)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uyty4"]
+texture = ExtResource("1_uyty4")
+region_rect = Rect2(161, 465, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4db6k"]
+texture = ExtResource("1_uyty4")
+region_rect = Rect2(177, 466, 14, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mexbj"]
+atlas = ExtResource("13_sy304")
+region = Rect2(0, 0, 389, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7bhm"]
+atlas = ExtResource("13_sy304")
+region = Rect2(389, 0, 389, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2pvw"]
+atlas = ExtResource("13_sy304")
+region = Rect2(778, 0, 389, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y68uj"]
+atlas = ExtResource("13_sy304")
+region = Rect2(1167, 0, 389, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mxn5"]
+atlas = ExtResource("13_sy304")
+region = Rect2(1556, 0, 389, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5m13"]
+atlas = ExtResource("13_sy304")
+region = Rect2(1945, 0, 389, 194)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b7ceb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mexbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7bhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2pvw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y68uj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mxn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5m13")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_p7bhm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(650.00006, 289.00003)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h2pvw"]
+_data = {
+&"1-2": ExtResource("18_j3b8l"),
+&"1-3": ExtResource("19_hc3x3"),
+&"1-4": ExtResource("20_025po"),
+&"2-1": ExtResource("21_oo1a1"),
+&"2-2": ExtResource("22_cxdun"),
+&"2-3": ExtResource("23_1fyp7"),
+&"2-4": ExtResource("24_kvb6y"),
+&"3-1": ExtResource("25_m3i8w"),
+&"3-2": ExtResource("26_07d5x"),
+&"3-3": ExtResource("27_pdjph"),
+&"RESET": SubResource("Animation_p7bhm")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_025po"]
+atlas = ExtResource("28_hc3x3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc3x3"]
+atlas = ExtResource("28_hc3x3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo1a1"]
+atlas = ExtResource("28_hc3x3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1fyp7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_025po")
+}],
+"loop": true,
+"name": &"1-4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hc3x3")
+}],
+"loop": true,
+"name": &"2-4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oo1a1")
+}],
+"loop": true,
+"name": &"3-4",
+"speed": 5.0
+}]
+
+[node name="inGameUI" type="Control"]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("1_qvqbd")
+metadata/_edit_vertical_guides_ = [207.0]
+
+[node name="playerAvatar" type="Control" parent="."]
+custom_minimum_size = Vector2(350, 200)
+layout_mode = 1
+anchors_preset = 0
+offset_left = 14.0
+offset_top = 879.0
+offset_right = 364.0
+offset_bottom = 1079.0
+metadata/_edit_lock_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="playerAvatar"]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 27.0
+offset_right = 266.0
+offset_bottom = 52.0
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("1_uyty4")
+region_rect = Rect2(25, 3, 25, 10)
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="Necromancer" type="Sprite2D" parent="playerAvatar"]
+position = Vector2(100, 100)
+texture = ExtResource("4_3nhwc")
+
+[node name="Heart1" type="TextureRect" parent="playerAvatar"]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 33.0
+offset_right = 247.0
+offset_bottom = 73.0
+texture = ExtResource("5_5y6qm")
+
+[node name="Heart2" type="TextureRect" parent="playerAvatar"]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 33.0
+offset_right = 293.0
+offset_bottom = 73.0
+texture = ExtResource("5_5y6qm")
+
+[node name="Heart3" type="TextureRect" parent="playerAvatar"]
+layout_mode = 0
+offset_left = 299.0
+offset_top = 33.0
+offset_right = 339.0
+offset_bottom = 73.0
+texture = ExtResource("5_5y6qm")
+
+[node name="mapMenu" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.5
+offset_top = -204.0
+offset_right = 56.5
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="mapMenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 130
+
+[node name="MarginContainer" type="MarginContainer" parent="mapMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="mapMenu/VBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Dungeon" type="Label" parent="mapMenu/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Dungeon"
+label_settings = ExtResource("3_s3j3l")
+
+[node name="Level" type="Label" parent="mapMenu/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "1-1"
+label_settings = ExtResource("3_s3j3l")
+
+[node name="Seperator" type="Control" parent="mapMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="buttonMenu" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -120.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2_4db6k")
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="buttonMenu"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+
+[node name="baseMenu" type="MarginContainer" parent="buttonMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="buttonMenu/VBoxContainer/baseMenu"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_uyty4")
+region_rect = Rect2(689, 213, 46, 39)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="buttonMenu/VBoxContainer/baseMenu/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 15
+
+[node name="buttonContainer" type="HBoxContainer" parent="buttonMenu/VBoxContainer/baseMenu/NinePatchRect/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="bagButton" type="Button" parent="buttonMenu/VBoxContainer/baseMenu/NinePatchRect/MarginContainer/buttonContainer"]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_eeonk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qvqbd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qvqbd")
+
+[node name="pauseButton" type="Button" parent="buttonMenu/VBoxContainer/baseMenu/NinePatchRect/MarginContainer/buttonContainer"]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_uyty4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4db6k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4db6k")
+
+[node name="seperator" type="Control" parent="buttonMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="map" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 801.00006
+offset_top = 875.00006
+offset_right = 1601.0
+offset_bottom = 1095.0
+scale = Vector2(0.4, 0.4)
+
+[node name="TextureRect" type="TextureRect" parent="map"]
+layout_mode = 0
+offset_left = -85.00012
+offset_top = -10.000122
+offset_right = 303.99988
+offset_bottom = 86.99988
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("11_i8k7l")
+
+[node name="MarginContainer" type="MarginContainer" parent="map"]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 200.0
+
+[node name="map_g" type="TextureRect" parent="map/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("11_ulc1b")
+
+[node name="map_b" type="TextureRect" parent="map/MarginContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("12_vhre1")
+
+[node name="map_r" type="TextureRect" parent="map/MarginContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("13_qyg60")
+
+[node name="bar" type="TextureRect" parent="map"]
+layout_mode = 0
+offset_left = 34.99991
+offset_top = 149.99983
+offset_right = 50.99991
+offset_bottom = 165.99983
+scale = Vector2(7, 7)
+texture = ExtResource("14_qyg60")
+
+[node name="bagMenu" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -865.0
+offset_right = 960.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="baseMenu" type="MarginContainer" parent="bagMenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Board" type="TextureRect" parent="bagMenu/baseMenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_qvqbd")
+
+[node name="BagSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(960, 968)
+scale = Vector2(1.1, 1.1)
+sprite_frames = SubResource("SpriteFrames_b7ceb")
+
+[node name="statsMenu" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -225.0
+offset_right = 90.0
+offset_bottom = 225.0
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="baseMenu" type="MarginContainer" parent="statsMenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="statsMenu/baseMenu"]
+custom_minimum_size = Vector2(90, 525)
+layout_mode = 2
+texture = ExtResource("1_uyty4")
+region_rect = Rect2(689, 213, 46, 39)
+patch_margin_left = 14
+patch_margin_top = 14
+patch_margin_right = 14
+patch_margin_bottom = 14
+
+[node name="MarginContainer" type="MarginContainer" parent="statsMenu/baseMenu/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -210.0
+offset_right = 60.0
+offset_bottom = 210.0
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+
+[node name="MarginContainer" type="MarginContainer" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="rat" type="NinePatchRect" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("7_spc33")
+region_rect = Rect2(1, 1, 13, 13)
+
+[node name="golem" type="NinePatchRect" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("7_spc33")
+region_rect = Rect2(18, 2, 11, 13)
+
+[node name="imp" type="NinePatchRect" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("7_spc33")
+region_rect = Rect2(34, 1, 11, 14)
+
+[node name="troll" type="NinePatchRect" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("7_spc33")
+region_rect = Rect2(2, 17, 12, 14)
+
+[node name="spetre" type="NinePatchRect" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("7_spc33")
+region_rect = Rect2(18, 17, 11, 15)
+
+[node name="leviathan" type="NinePatchRect" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("7_spc33")
+region_rect = Rect2(35, 17, 10, 14)
+
+[node name="harpy" type="NinePatchRect" parent="statsMenu/baseMenu/NinePatchRect/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = ExtResource("15_025po")
+
+[node name="FamilyTracker" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_tracker")
+
+[node name="fullMapMenu" type="Control" parent="."]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="fullMapMenu"]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_splfo")
+
+[node name="Label" type="Label" parent="fullMapMenu"]
+visible = false
+layout_mode = 0
+offset_left = 1170.0
+offset_top = 369.0
+offset_right = 1280.0
+offset_bottom = 392.0
+scale = Vector2(2, 2)
+text = "Double Attack"
+
+[node name="Label2" type="Label" parent="fullMapMenu"]
+visible = false
+layout_mode = 0
+offset_left = 1139.0
+offset_top = 580.0
+offset_right = 1290.0
+offset_bottom = 629.0
+scale = Vector2(2, 2)
+text = "-2 when enemy hits
+"
+
+[node name="Label3" type="Label" parent="fullMapMenu"]
+visible = false
+layout_mode = 0
+offset_left = 1177.0
+offset_top = 790.0
+offset_right = 1346.0
+offset_bottom = 813.0
+text = "Enemy cards respawn"
+
+[node name="Necromancer" type="Sprite2D" parent="fullMapMenu"]
+position = Vector2(650.00006, 289.00003)
+scale = Vector2(10, 10)
+texture = ExtResource("17_mexbj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="fullMapMenu/Necromancer"]
+libraries = {
+&"": SubResource("AnimationLibrary_h2pvw")
+}
+
+[node name="BossEffect" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 1561.0
+offset_top = 989.0
+offset_right = 1601.0
+offset_bottom = 1029.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="BossEffect"]
+layout_mode = 0
+offset_left = -55.0
+offset_top = -75.0
+offset_right = 345.0
+offset_bottom = 75.0
+texture = ExtResource("1_uyty4")
+region_rect = Rect2(543, 212, 46, 39)
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="BossIcon" type="AnimatedSprite2D" parent="BossEffect"]
+position = Vector2(274.99997, 0)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_1fyp7")
+animation = &"1-4"
+
+[node name="EffectText" type="Label" parent="BossEffect"]
+layout_mode = 0
+offset_left = -52.0
+offset_top = -17.0
+offset_right = 228.0
+offset_bottom = 92.0
+
+[node name="BossNameText" type="Label" parent="BossEffect"]
+layout_mode = 0
+offset_left = -54.0
+offset_top = -66.0
+offset_right = 221.0
+offset_bottom = -43.0
+autowrap_mode = 2
+
+[connection signal="pressed" from="buttonMenu/VBoxContainer/baseMenu/NinePatchRect/MarginContainer/buttonContainer/bagButton" to="buttonMenu" method="_on_bag_button_pressed"]
